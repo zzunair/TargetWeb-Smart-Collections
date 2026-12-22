@@ -1,0 +1,39 @@
+name: Release plugin ZIP
+
+# Publishes one GitHub Release per pushed tag (v*) with tw-smart-collections.zip
+# attached. plugin-update-checker watches for this asset by name.
+#
+# How to cut a release:
+#   1. Bump the "Version" header in tw-smart-collections.php.
+#   2. Commit the change to main.
+#   3. git tag vX.Y.Z && git push origin vX.Y.Z
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build tw-smart-collections.zip
+        run: |
+          mkdir -p build/tw-smart-collections
+          rsync -av --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='build' ./ build/tw-smart-collections/
+          rm -rf build/tw-smart-collections/vendor/plugin-update-checker/.git
+          cd build
+          zip -r ../tw-smart-collections.zip tw-smart-collections
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            tw-smart-collections.zip
+          generate_release_notes: true

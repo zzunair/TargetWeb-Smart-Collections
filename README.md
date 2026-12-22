@@ -63,7 +63,18 @@ DB, run **Re-evaluate all now** or rely on the hourly cron afterward.
 
 ## Updates
 
-This plugin self-updates from this repo's GitHub Releases (see the root
-[README.md](../README.md#automatic-updates-via-github) for how releases are
-published). Once installed from a release ZIP, WP-Admin → **Plugins** will
-show a normal "update available" notice whenever a new tag is released.
+This plugin self-updates from this repo's GitHub Releases using
+[plugin-update-checker](https://github.com/YahnisElsts/plugin-update-checker).
+Once installed from a release ZIP, WP-Admin → **Plugins** will show a normal
+"update available" notice whenever a new `v*` tag is released.
+
+### Releasing a new version
+
+1. Bump the `Version` header in `tw-smart-collections.php`.
+2. Commit to `main`.
+3. Tag and push:
+   ```bash
+   git tag v1.3.0
+   git push origin v1.3.0
+   ```
+4. GitHub Actions builds `tw-smart-collections.zip` and publishes it on a new GitHub Release automatically.
